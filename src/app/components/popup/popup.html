@@ -1,0 +1,6 @@
+<div class="popup-overlay" (click)="closePopup()">
+  <div class="popup-content" (click)="$event.stopPropagation()">
+	<p> Welcome!</p>
+	<button (click)="closePopup()">Close</button>
+  </div>
+</div>

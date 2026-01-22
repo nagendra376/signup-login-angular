@@ -1,0 +1,86 @@
+<div class="auth-container">
+  <form class="auth-form" [formGroup]="signup" (ngSubmit)="onSubmit()">
+    <h2 class="auth-title">Sign Up</h2>
+    <div class="mb-3">
+      <label for="signupName" class="form-label">Full Name</label>
+      <input
+        type="text"
+        class="form-control"
+        id="signupName"
+        placeholder="Enter your name"
+        formControlName="name"
+        required
+      />
+      <div
+        *ngIf="signup.get('name')?.touched && signup.get('name')?.invalid"
+        class="text-danger small"
+      >
+        Name is required.
+      </div>
+    </div>
+    <div class="mb-3">
+      <label for="signupEmail" class="form-label">Email address</label>
+      <input
+        type="email"
+        class="form-control"
+        id="signupEmail"
+        placeholder="Enter email"
+        formControlName="email"
+        required
+      />
+      <div
+        *ngIf="signup.get('email')?.touched && signup.get('email')?.invalid"
+        class="text-danger small"
+      >
+        <div *ngIf="signup.get('email')?.errors?.['required']">
+          Email is required.
+        </div>
+        <div *ngIf="signup.get('email')?.errors?.['email']">
+          Enter a valid email.
+        </div>
+      </div>
+    </div>
+    <div class="mb-3">
+      <label for="signupPassword" class="form-label">Password</label>
+      <div class="input-group">
+        <input
+          [type]="show ? 'text' : 'password'"
+          class="form-control"
+          id="signupPassword"
+          placeholder="Password"
+          formControlName="password"
+          required
+        />
+        <button
+          type="button"
+          class="btn btn-outline-secondary"
+          (click)="onClick()"
+        >
+          {{ show ? 'Hide' : 'Show' }}
+        </button>
+      </div>
+      <div
+        *ngIf="
+          signup.get('password')?.touched && signup.get('password')?.invalid
+        "
+        class="text-danger small"
+      >
+        <div *ngIf="signup.get('password')?.errors?.['required']">
+          Password is required.
+        </div>
+        <div *ngIf="signup.get('password')?.errors?.['minlength']">
+          Password must be at least 6 characters.
+        </div>
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary w-100">Sign Up</button>
+    <div class="text-center mt-3">
+      <a [routerLink]="['/']" class="auth-link"
+        >Already have an account? Login</a
+      >
+    </div>
+  </form>
+  <div *ngIf="isPopupVisible" class="popup-container">
+    <app-popup (close)="hidePopup()"></app-popup>
+  </div>
+</div>

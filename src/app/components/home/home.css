@@ -1,0 +1,8 @@
+.userData{
+    padding-top: 50px;
+    font-weight: bold;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
